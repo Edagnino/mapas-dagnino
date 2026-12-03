@@ -24,7 +24,7 @@ import rasterio
 from folium.plugins import HeatMap
 
 from mapa1_puntos import cargar_compromisos
-from mapa2_coropleta import CLASES, COLORES, GADM, GRIS, clave
+from mapa2_coropleta import CLASES, COLORES, GRIS, cargar_departamentos, clave
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATOS = RAIZ / "datos"
@@ -38,8 +38,7 @@ COLOR_PIP, COLOR_ACT = "#1f77b4", "#d62728"
 
 # GADM escribe algunos departamentos sin espacios
 NOMBRES_DEPTO = {"LaLibertad": "La Libertad", "MadredeDios": "Madre de Dios",
-                 "SanMartín": "San Martín", "LimaProvince": "Lima Metropolitana",
-                 "Lima": "Lima (provincias)"}
+                 "SanMartín": "San Martín"}
 
 
 def nombre_legible(nombre):
@@ -89,7 +88,7 @@ def mapa_calor(df):
 def mapa_coropleta(df):
     conteo = df.groupby("REGIÓN").size().rename("compromisos").reset_index()
     conteo["clave"] = conteo["REGIÓN"].map(clave)
-    deptos = gpd.read_file(GADM)
+    deptos = cargar_departamentos()  # 25 departamentos, con Lima unida
     deptos["clave"] = deptos["NAME_1"].map(clave)
     deptos = deptos.merge(conteo[["clave", "compromisos"]], on="clave", how="left")
     deptos["departamento"] = deptos["NAME_1"].map(lambda n: NOMBRES_DEPTO.get(n, n))

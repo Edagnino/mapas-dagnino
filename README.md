@@ -54,7 +54,9 @@ Mapa interactivo con un punto por compromiso: 506 en total. Los puntos tienen co
 
 ![Mapa 2](mapas/mapa2_coropleta.png)
 
-El conteo usa la columna `REGIÓN` del CSV, no las coordenadas. Se unió a los límites de GADM nivel 1 comparando los nombres sin tildes ni espacios. Las 16 regiones del CSV encontraron pareja y entran los 506 compromisos. Los departamentos sin compromisos aparecen en gris.
+El conteo usa la columna `REGIÓN` del CSV, no las coordenadas. Se unió a los límites de GADM nivel 1 comparando los nombres sin tildes ni espacios. Las 16 regiones del CSV encontraron pareja y entran los 506 compromisos.
+
+El mapa tiene los **25 departamentos** del Perú: GADM trae Lima partida en dos polígonos y aquí se unieron en uno. Los 9 departamentos sin compromisos aparecen en gris.
 
 ### Mapa 3: cambio de población en Lima (`mapas/mapa3_raster.png`)
 
@@ -101,6 +103,7 @@ Todos los archivos se descargaron el **2 de diciembre de 2026**.
 
 5. **Los nombres vienen sin espacios** (`LaLibertad`, `SanJuandeLurigancho`). Para unir y para mostrar, se normalizaron.
 6. **Lima viene partida en dos polígonos:** `LimaProvince` (Lima Metropolitana, 43 distritos) y `Lima` (las otras 9 provincias, 128 distritos). Por eso GADM trae 26 polígonos y no 25.
+   - **Corrección aplicada:** en la coropleta y en el tablero se unieron en un solo departamento, así que el mapa tiene los 25 departamentos. El Callao queda aparte, como corresponde.
 7. **Hay 4 nombres de distrito repetidos en Lima.** Por ejemplo, hay un Miraflores en Lima Metropolitana y otro en Huarochirí. La tabla de indicadores incluye la provincia y el código GADM (`id_gadm`) para distinguirlos.
 
 ### En WorldPop

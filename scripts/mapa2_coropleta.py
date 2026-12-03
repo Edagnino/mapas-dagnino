@@ -41,6 +41,21 @@ def clave(nombre):
     return sin_tildes.upper().replace(" ", "")
 
 
+def cargar_departamentos():
+    """Los 25 departamentos del Perú a partir de GADM nivel 1.
+
+    GADM trae 26 polígonos porque parte Lima en dos: 'LimaProvince' (Lima
+    Metropolitana) y 'Lima' (las otras 9 provincias). Aquí se unen en un solo
+    departamento 'Lima'. El Callao queda aparte, como corresponde.
+    """
+    deptos = gpd.read_file(GADM)[["NAME_1", "geometry"]]
+    deptos["NAME_1"] = deptos["NAME_1"].replace({"LimaProvince": "Lima"})
+    deptos = deptos.dissolve(by="NAME_1", as_index=False)
+    if len(deptos) != 25:
+        raise ValueError(f"Se esperaban 25 departamentos y hay {len(deptos)}")
+    return deptos
+
+
 def clase_de(n):
     for i, (minimo, maximo, _) in enumerate(CLASES):
         if minimo <= n <= maximo:
@@ -54,8 +69,8 @@ def main():
     conteo = df.groupby("REGIÓN").size().rename("compromisos").reset_index()
     conteo["clave"] = conteo["REGIÓN"].map(clave)
 
-    # 2. Unir a los límites de GADM nivel 1
-    deptos = gpd.read_file(GADM)
+    # 2. Unir a los límites de GADM nivel 1 (25 departamentos, con Lima unida)
+    deptos = cargar_departamentos()
     deptos["clave"] = deptos["NAME_1"].map(clave)
     deptos = deptos.merge(conteo[["clave", "compromisos"]], on="clave", how="left")
 
@@ -102,6 +117,7 @@ def main():
 
     # Resumen
     print(f"Compromisos contados:        {int(con_datos['compromisos'].sum())} de {len(df)}")
+    print(f"Departamentos en el mapa:    {len(deptos)}")
     print(f"Departamentos con datos:     {len(con_datos)}")
     print(f"Departamentos sin datos:     {len(sin_datos)} ({', '.join(sorted(sin_datos['NAME_1']))})")
     print(f"Mapa guardado en:            {SALIDA.relative_to(RAIZ)}")
