@@ -1,0 +1,12 @@
+# Datos (no se versionan)
+datos/
+
+# Entornos de Python
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Sistema
+.DS_Store
